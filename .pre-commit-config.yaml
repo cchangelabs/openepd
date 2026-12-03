@@ -22,26 +22,24 @@ repos:
     hooks:
       - id: yamllint
         name: Check YAML files with yamllint
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    # Ruff version.
-    rev: v0.17.5
+  - repo: local
     hooks:
-      # Run the import sorting.
-      - id: ruff
-        name: Run import sorting using ruff isort linter
-        args: [ "check", "--select", "I", "--fix" ]
-      # Run the pyUpgrade.
-      - id: ruff
-        alias: ruff-pyupgrade
-        name: Run safe pyupgrade using ruff pyupgrade linter
-        args: [ "check", "--select", "UP", "--fix" ]
-      - id: ruff
-        alias: ruff-order-all
-        name: Reordering __all__ according to RUF022 rules
-        args: [ "check", "--select", "RUF022", "--fix" ]
-      # Run the formatter.
-      - id: ruff-format
-        name: Format code using ruff code formatter
+      - name: Ruff Fix
+        id: ruff-fix
+        language: system
+        pass_filenames: true
+        stages: [ pre-commit ]
+        types: [ file, python ]
+        entry: ruff
+        args: [ "check", "--select", "I,UP,RUF022", "--fix" ]
+      - name: Ruff Format
+        id: ruff-format
+        language: system
+        pass_filenames: true
+        stages: [ pre-commit ]
+        types: [ file, python ]
+        entry: ruff
+        args: [ "format" ]
   - repo: local
     hooks:
       - name: Poetry Check
