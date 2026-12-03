@@ -246,14 +246,14 @@ files = [
 
 [[package]]
 name = "commitizen"
-version = "4.19.4"
+version = "4.20.1"
 description = "Python commitizen client tool"
 optional = false
 python-versions = "<4.0,>=3.10"
 groups = ["dev"]
 files = [
-    {file = "commitizen-4.19.4-py3-none-any.whl", hash = "sha256:41204ab850519e65ccd13cdfb1e3484a4e17369ed34247e29ef33442dbaa6412"},
-    {file = "commitizen-4.19.4.tar.gz", hash = "sha256:8fdab0943d708d64a7b827e773d6eb8829565be491adc8329c4476f5588dfbb5"},
+    {file = "commitizen-4.20.1-py3-none-any.whl", hash = "sha256:47412baf5614445e733a1339573977e057c94327a735dd9bb7b1046937ae0ca9"},
+    {file = "commitizen-4.20.1.tar.gz", hash = "sha256:352833227ae3a34e5f892e94cc9499737b3d0f1ca985353340946fb470ced7bd"},
 ]
 
 [package.dependencies]
@@ -261,7 +261,7 @@ argcomplete = ">=1.12.1,<3.8"
 charset-normalizer = ">=2.1.0,<4"
 colorama = ">=0.4.1,<1.0"
 decli = ">=0.6.0,<1.0"
-deprecated = ">=1.2.13,<2"
+deprecated = ">=1.2.13,<4"
 jinja2 = ">=2.10.3"
 packaging = ">=26"
 prompt-toolkit = "!=3.0.52"
@@ -1720,4 +1720,4 @@ api-client = ["requests"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "43c86a0af347d28ffe334a211bf0ae75b13e832adb0766875153da4489bd8116"
+content-hash = "656747e94685c861a33c7dc6681a5466a931fd8ea6071d61f544ddc7ba8e40a1"
