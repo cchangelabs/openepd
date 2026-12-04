@@ -10,7 +10,7 @@ updates:
       - dependency-type: development
     schedule:
       interval: weekly
-      time: "05:00"
+      time: "22:00"
       timezone: "America/New_York"
     open-pull-requests-limit: 10
     rebase-strategy: "disabled"
@@ -20,15 +20,21 @@ updates:
     cooldown:
       default-days: 7
     groups:
-      tests:
+      development:
         patterns:
           - "pytest"
           - "pytest-cov"
           - "coverage"
           - "teamcity-messages"
-      types:
-        patterns:
           - "types-*"
+          - "ruff"
+          - "mypy"
+          - "licenseheaders"
+          - "pre-commit"
+          - "commitizen"
+          - "click"
+          - "pycountry"
+          - "jinja2"
     labels:
       - dependencies
       - python
