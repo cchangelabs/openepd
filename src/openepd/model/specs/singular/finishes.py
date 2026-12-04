@@ -117,12 +117,16 @@ class CarpetV1(BaseOpenEpdHierarchicalSpec):
     gwp_factor_yarn: GwpKgCo2eStr | None = pydantic.Field(default=None, description="", examples=["1 kgCO2e"])
 
     @pydantic.field_validator("yarn_weight", mode="before", check_fields=False)
-    def _yarn_weight_is_quantity_validator(cls, value):
-        return validate_quantity_unit_factory("g / m2")(cls, value)
+    def _yarn_weight_is_quantity_validator(cls, value: object) -> object:
+        if isinstance(value, str):
+            return validate_quantity_unit_factory("g / m2")(cls, value)  # type: ignore[arg-type]
+        return value
 
     @pydantic.field_validator("yarn_weight", mode="before", check_fields=False)
-    def _yarn_weight_ge_validator(cls, value):
-        return validate_quantity_ge_factory("0 g / m2")(cls, value)
+    def _yarn_weight_ge_validator(cls, value: object) -> object:
+        if isinstance(value, str):
+            return validate_quantity_ge_factory("0 g / m2")(cls, value)  # type: ignore[arg-type]
+        return value
 
 
 class LaminateV1(BaseOpenEpdHierarchicalSpec):
@@ -580,8 +584,10 @@ class TilingV1(BaseOpenEpdHierarchicalSpec):
     )
 
     @pydantic.field_validator("thickness", mode="before")
-    def _thickness_max_validator(cls, value):
-        return validate_quantity_le_factory("50 mm")(cls, value)
+    def _thickness_max_validator(cls, value: object) -> object:
+        if isinstance(value, str):
+            return validate_quantity_le_factory("50 mm")(cls, value)  # type: ignore[arg-type]
+        return value
 
     # Nested specs:
     CeramicTile: CeramicTileV1 | None = None

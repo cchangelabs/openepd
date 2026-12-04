@@ -45,8 +45,10 @@ class CementitiousSheathingBoardV1(BaseOpenEpdHierarchicalSpec):
     cement_board_thickness: LengthMmStr | None = pydantic.Field(default=None, description="", examples=["10 mm"])
 
     @pydantic.field_validator("cement_board_thickness", mode="before", check_fields=False)
-    def _cement_board_thickness_is_quantity_validator(cls, v):
-        return validate_quantity_unit_factory("m")(cls, v)
+    def _cement_board_thickness_is_quantity_validator(cls, v: object) -> object:
+        if isinstance(v, str):
+            return validate_quantity_unit_factory("m")(cls, v)  # type: ignore[arg-type]
+        return v
 
 
 class GypsumSheathingBoardV1(BaseOpenEpdHierarchicalSpec):

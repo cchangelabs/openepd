@@ -69,8 +69,10 @@ class PDUV1(BaseOpenEpdHierarchicalSpec):
     pdu_outlets: int | None = pydantic.Field(default=None, description="", examples=[3], le=200)
 
     @pydantic.field_validator("amperage", mode="before", check_fields=False)
-    def _validate_amperage(cls, value):
-        return validate_quantity_unit_factory("A")(cls, value)
+    def _validate_amperage(cls, value: object) -> object:
+        if isinstance(value, str):
+            return validate_quantity_unit_factory("A")(cls, value)  # type: ignore[arg-type]
+        return value
 
 
 class CabinetsRacksAndEnclosuresV1(BaseOpenEpdHierarchicalSpec):

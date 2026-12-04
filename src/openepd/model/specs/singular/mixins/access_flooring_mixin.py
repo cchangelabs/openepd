@@ -47,9 +47,13 @@ class AccessFlooringMixin(BaseOpenEpdSpec):
     rolling_load_10000_pass: ForceNStr | None = pyd.Field(default=None, description="", examples=["1 N"])
 
     @pyd.field_validator("rolling_load_10_pass", mode="before", check_fields=False)
-    def _access_flooring_rolling_load_10_pass_is_quantity_validator(cls, value):
-        return validate_quantity_unit_factory("N")(cls, value)
+    def _access_flooring_rolling_load_10_pass_is_quantity_validator(cls, value: object) -> object:
+        if isinstance(value, str):
+            return validate_quantity_unit_factory("N")(cls, value)  # type: ignore[arg-type]
+        return value
 
     @pyd.field_validator("rolling_load_10000_pass", mode="before", check_fields=False)
-    def _access_flooring_rolling_load_10000_pass_is_quantity_validator(cls, value):
-        return validate_quantity_unit_factory("N")(cls, value)
+    def _access_flooring_rolling_load_10000_pass_is_quantity_validator(cls, value: object) -> object:
+        if isinstance(value, str):
+            return validate_quantity_unit_factory("N")(cls, value)  # type: ignore[arg-type]
+        return value

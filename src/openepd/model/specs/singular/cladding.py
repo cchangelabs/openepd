@@ -150,8 +150,10 @@ class InsulatedVinylSidingV1(BaseOpenEpdHierarchicalSpec):
     thickness: LengthMmStr | None = pydantic.Field(default=None, description="", examples=["1 mm"])
 
     @pydantic.field_validator("thickness", mode="before")
-    def _vinyl_siding_thickness_is_quantity_validator(cls, value):
-        return validate_quantity_unit_factory("m")(cls, value)
+    def _vinyl_siding_thickness_is_quantity_validator(cls, value: object) -> object:
+        if isinstance(value, str):
+            return validate_quantity_unit_factory("m")(cls, value)  # type: ignore[arg-type]
+        return value
 
 
 class PlywoodSidingV1(BaseOpenEpdHierarchicalSpec):
