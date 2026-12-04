@@ -73,8 +73,10 @@ class ConcretePavingV1(BaseOpenEpdHierarchicalSpec):
     )
 
     @pydantic.field_validator("flexion_strength", mode="before", check_fields=False)
-    def _validate_flexion_strength(cls, value):
-        return validate_quantity_unit_factory("MPa")(cls, value)
+    def _validate_flexion_strength(cls, value: object) -> object:
+        if isinstance(value, str):
+            return validate_quantity_unit_factory("MPa")(cls, value)  # type: ignore[arg-type]
+        return value
 
 
 class FlowableFillV1(BaseOpenEpdHierarchicalSpec):
