@@ -1,3 +1,9 @@
+## 8.1.2 (2026-12-07)
+
+### Fix
+
+- handle optional inputs in quantity pre-validators
+
 ## 8.1.1 (2026-11-25)
 
 ### Fix

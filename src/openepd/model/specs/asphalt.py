@@ -91,5 +91,7 @@ class AsphaltV1(BaseOpenEpdHierarchicalSpec):
     asphalt_pmb: bool | None = pydantic.Field(default=None, description="Polymer modified bitumen (PMB)")
 
     @pydantic.field_validator("asphalt_aggregate_size_max", mode="before")
-    def _aggregate_size_max_validator(cls, value):
-        return validate_quantity_unit_factory(OpenEPDUnit.m)(cls, value)
+    def _aggregate_size_max_validator(cls, value: object) -> object:
+        if isinstance(value, str):
+            return validate_quantity_unit_factory(OpenEPDUnit.m)(cls, value)  # type: ignore[arg-type]
+        return value
