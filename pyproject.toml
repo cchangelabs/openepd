@@ -39,14 +39,14 @@ pytest = ">=9.2.0"
 pytest-cov = ">=7.1.0"
 
 # Dev tools
-ruff = ">=0.17.7"
+ruff = ">=0.17.8"
 licenseheaders = "~=0.8"
-mypy = ">=2.4.1"
+mypy = ">=2.5.0"
 pre-commit = ">=4.7.0"
-commitizen = ">=4.20.1"
+commitizen = ">=4.21.1"
 
 # Type checking
-types-dateparser = ">=1.4.3.20261122"
+types-dateparser = ">=1.5.0.20261223"
 types-requests = ">=2.33.0.20261030"
 
 # Code generation
